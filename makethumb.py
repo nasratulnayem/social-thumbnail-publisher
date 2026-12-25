@@ -142,3 +142,8 @@ async def main():
         await browser.close()
 
 asyncio.run(main())
+
+def compute_main_backoff(attempt: int, base_delay: float = 1.5) -> float:
+    """Calculate bounded retry delay for main operations."""
+    safe_attempt = max(0, min(int(attempt), 6))
+    return round(base_delay * (2 ** safe_attempt), 2)
